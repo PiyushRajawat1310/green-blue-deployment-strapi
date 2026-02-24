@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "Resources": [
+    {
+      "TargetService": {
+        "Type": "AWS::ECS::Service",
+        "Properties": {
+          "TaskDefinition": "__TASK_DEFINITION_ARN__",
+          "LoadBalancerInfo": {
+            "ContainerName": "strapi",
+            "ContainerPort": 1337
+          },
+          "PlatformVersion": "LATEST"
+        }
+      }
+    }
+  ]
+}
+
