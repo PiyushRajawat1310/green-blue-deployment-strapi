@@ -168,7 +168,8 @@ At a high level, your GitHub Actions workflow should:
 1. **Build and push the Strapi Docker image** to ECR:
    - Required GitHub secrets:
      - `AWS_REGION`
-     - `AWS_ROLE_TO_ASSUME` *or* (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`)
+     - `AWS_ACCESS_KEY_ID`
+     - `AWS_SECRET_ACCESS_KEY`
      - `ECR_REGISTRY` (use `ecr_repository_url` Terraform output **without** the repository name, e.g., `123456789012.dkr.ecr.us-east-1.amazonaws.com`)
      - `ECR_REPOSITORY` (use `ecr_repository_name` Terraform output, e.g., `strapi`)
 
@@ -205,11 +206,12 @@ At a high level, your GitHub Actions workflow should:
 
 - **AWS credentials / permissions**
   - **Local**: Configure via `aws configure`.
-  - **CI/CD**: Store credentials/role ARNs in GitHub secrets as listed above and grant required IAM permissions to that principal.
+  - **CI/CD**: Store an IAM user’s access key and secret in GitHub secrets as listed above, and grant that user permissions to ECR/ECS/CodeDeploy/ELB/Logs/IAM.
 
 - **GitHub secrets (suggested names)**
   - `AWS_REGION`
-  - `AWS_ROLE_TO_ASSUME` *or* (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`)
+  - `AWS_ACCESS_KEY_ID`
+  - `AWS_SECRET_ACCESS_KEY`
   - `ECR_REGISTRY` (derived from `ecr_repository_url` output)
   - `ECR_REPOSITORY` (from `ecr_repository_name` output)
   - `CODEDEPLOY_APP_NAME`
